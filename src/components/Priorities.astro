@@ -1,0 +1,6 @@
+---
+import { priorities } from '../data/content';
+---
+<div class="priority-grid">
+ {priorities.map((p,i)=><article><span class="priority-accent" aria-hidden="true"></span><h3>{p.heading}</h3><p>{p.text}</p></article>)}
+</div>

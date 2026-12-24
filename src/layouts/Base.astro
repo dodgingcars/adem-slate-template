@@ -1,0 +1,48 @@
+---
+import '../styles/main.css';
+import { slate, districtPlace } from '../data/content';
+const {title=slate.name, description=slate.name + ' | 2027 ' + districtPlace + ' delegate election'} = Astro.props;
+const page = Astro.url.pathname;
+const navigation = [['/','Home'],['/#why-matters','Why it matters'],['/candidates/','Candidates'],['/about/','Who we are'],['/vote/','How to vote'],['/faq/','FAQ']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content={slate.themeColor} />
+{slate.logo && <link rel="icon" href={slate.logo} />}
+<title>{title}</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft-strip">SITE PREVIEW <span>•</span> Draft content and provisional ballot order</div>
+<header class="site-header">
+ <div class="wrap nav">
+  <a class="brand" href="/" aria-label={slate.name + " home"}>{slate.logo ? <img src={slate.logo} width="53" height="53" alt=""/> : <span class="logo-placeholder" aria-hidden="true">AD<strong>{slate.district ?? "•"}</strong></span>}<span>{slate.brandTop}<small>{slate.brandBottom}</small></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">Menu <span>☰</span></button>
+  <nav id="site-nav" aria-label="Main navigation">
+   {navigation.map(([href,label]) => <a href={href} aria-current={page===href?'page':undefined}>{label}</a>)}
+  </nav>
+  <a class="btn nav-cta" href="/vote/">Voting information <span aria-hidden="true">→</span></a>
+ </div>
+</header>
+<main id="main"><slot /></main>
+<footer class="footer">
+ <div class="wrap footer-grid">
+  <div><a class="brand footer-brand" href="/">{slate.logo ? <img src={slate.logo} alt="" width="55" height="55"/> : <span class="logo-placeholder" aria-hidden="true">AD<strong>{slate.district ?? "•"}</strong></span>}<span>{slate.brandTop}<small>{slate.brandBottom}</small></span></a><p>California · {districtPlace}</p>{slate.contactEmail && <div class="footer-links"><strong>Contact</strong><a href={"mailto:" + slate.contactEmail}>{slate.contactEmail}</a></div>}</div>
+  <div class="footer-links"><strong>Explore</strong>{navigation.slice(1).map(([href,label])=><a href={href}>{label}</a>)}</div>
+  <div class="footer-links"><strong>Official resources</strong><a href="https://adem.cadem.org/" target="_blank" rel="noopener noreferrer">CADEM ADEM website ↗</a><a href="https://voterstatus.sos.ca.gov/" target="_blank" rel="noopener noreferrer">Check voter registration ↗</a><a href="https://findyourrep.legislature.ca.gov/" target="_blank" rel="noopener noreferrer">Find your district ↗</a></div>
+ </div>
+ <div class="wrap footer-bottom"><span>© 2027 {slate.name}</span><span>Independent slate website. Not an official CADEM site.</span></div>
+</footer>
+<script>
+ const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle');
+ const nav=document.querySelector('nav');
+ toggle?.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));nav?.classList.toggle('open',!expanded);});
+ nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{toggle?.setAttribute('aria-expanded','false');nav?.classList.remove('open');}));
+</script>
+</body>
+</html>

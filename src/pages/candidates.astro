@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { candidates, links, slate, districtShort } from '../data/content';
+---
+<Base title={"Candidates | " + slate.name}>
+ <section class="page-intro"><div class="wrap"><p class="eyebrow">2027 ADEM · {districtShort}</p><h1>Meet the slate</h1><p class="lead">Meet the candidates on the {slate.name} slate. Photos and candidate statements will be added as they become available.</p><button class="btn secondary print-btn" type="button" id="print-slate">Print slate preview</button></div></section>
+ <section class="section wrap candidate-page">
+ <div class="notice"><strong>Preview only.</strong> {slate.rosterNote}</div>
+ {['OSIF','SIF'].map(group=><section class="candidate-group"><h2>{group==='SIF'?'Self-identified female (SIF)':'Other than self-identified female (OSIF)'}</h2><div class="candidate-grid">
+ {candidates.filter(c=>c.group===group).map(c=><article class="candidate-card"><a href={'/candidates/'+c.id+'/'} aria-label={'View profile for '+c.name}><div class="portrait">{c.photo?<img src={c.photo} alt={c.name} width="600" height="600" loading="lazy" decoding="async"/>:<span aria-hidden="true" class="portrait-mark">{slate.district ?? "AD"}</span>}</div><div class="candidate-text"><h3>{c.name}</h3><span>{c.orderPending ? "Registration order pending" : c.group}</span></div></a></article>)}
+ </div></section>)}
+ <p class="fine muted">The official candidate list is scheduled for January 11, 2027. <a href={links.candidates} target="_blank" rel="noopener noreferrer">CADEM candidate listings ↗</a></p></section>
+</Base>
+<script>document.querySelector('#print-slate')?.addEventListener('click',()=>window.print());</script>
+
+<style>
+ @media print {
+  @page { size: Letter portrait; margin: 0.5in; }
+  .candidate-page { padding-block: 0; }
+  .candidate-page .notice { margin: 8px 0 20px; padding: 11px 13px; }
+  .candidate-page .candidate-group { padding-bottom: 14px; }
+  .candidate-page .candidate-group h2 { margin-bottom: 12px; }
+  .candidate-page > p:last-child { margin-bottom: 0; }
+  .candidate-page .candidate-card { break-inside: avoid; }
+ }
+</style>

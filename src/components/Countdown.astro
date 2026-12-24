@@ -1,0 +1,26 @@
+---
+import { milestones } from '../data/content';
+const deadlines = milestones.filter(m=>['Voter registration opens','Online registration deadline','Voting deadline','Verification deadline'].includes(m.label));
+---
+<div class="countdown" data-milestones={JSON.stringify(deadlines)}>
+ <div><p class="eyebrow">2027 ADEM ELECTION</p><h2 id="deadline-title">Next: Voter registration opens</h2><p id="deadline-date">January 6, 2027 at noon Pacific</p></div>
+ <div class="clock" aria-label="Time until next deadline">
+  {['days','hours','minutes'].map((label)=><div><strong id={label}>--</strong><span>{label}</span></div>)}
+ </div>
+ <a class="text-link" href="/vote/">All key dates →</a>
+</div>
+<script>
+ const root=document.querySelector<HTMLElement>('.countdown');
+ if(root){
+  const events=JSON.parse(root.dataset.milestones||'[]');
+  function update(){
+   const now=Date.now(), next=events.find((m:{iso:string})=>new Date(m.iso).getTime()>now);
+   if(!next){document.querySelector('#deadline-title')!.textContent='Voting and verification have closed';document.querySelector('#deadline-date')!.textContent='Check CADEM for results.';root?.querySelector('.clock')?.setAttribute('hidden','');return;}
+   document.querySelector('#deadline-title')!.textContent=next.label;
+   document.querySelector('#deadline-date')!.textContent=next.date+' · '+next.time;
+   const minutes=Math.ceil((new Date(next.iso).getTime()-now)/60000);
+   for(const [id,value] of [['days',Math.floor(minutes/1440)],['hours',Math.floor(minutes/60)%24],['minutes',minutes%60]] as const) document.getElementById(id)!.textContent=String(value).padStart(2,'0');
+  }
+  update();setInterval(update,30000);
+ }
+</script>

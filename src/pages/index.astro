@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import Priorities from '../components/Priorities.astro';
+import { slate, districtLabel, districtPlace, districtShort } from '../data/content';
+---
+<Base>
+ <section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy"><p class="eyebrow">{districtPlace.toUpperCase()}</p><h1>{slate.headlineTop}<br/><span>{slate.headlineBottom}</span></h1><p class="lead">{slate.heroDescription}</p>
+  <div class="actions"><a class="btn" href="/candidates/">Meet the slate <span aria-hidden="true">→</span></a><a class="btn secondary" href="/vote/">How to vote</a><a class="btn secondary" href="/#why-matters">Why it matters</a></div></div>
+  <div class="hero-art">{slate.logo ? <img src={slate.logo} alt={slate.logoAlt} width="800" height="800" /> : <div class="hero-placeholder" aria-label="Logo placeholder">ASSEMBLY DISTRICT<strong>{slate.district ?? "AD"}</strong><span>ADEM 2027</span></div>}</div>
+ </div></section>
+ <div class="deadline-band"><div class="wrap"><Countdown/></div></div>
+ <section class="tint section why-matters" aria-labelledby="why-matters">
+  <div class="wrap">
+   <h2 id="why-matters">Why It Matters</h2>
+   <p class="lead-sm">Every two years, Democrats across California elect 1,120 delegates to help determine the direction of the California Democratic Party.</p>
+   <p>These delegates have a voice in:</p>
+   <ul class="why-grid">
+    <li class="key-card"><h3>Endorsements</h3><p>Which candidates receive the official support of the Democratic Party.</p></li>
+    <li class="key-card"><h3>Party leadership</h3><p>Who leads the party and sets its organizational direction.</p></li>
+    <li class="key-card"><h3>Party platform</h3><p>What policies and principles the party stands for.</p></li>
+    <li class="key-card"><h3>Legislation and resolutions</h3><p>What issues and policy positions the party supports.</p></li>
+   </ul>
+   <p class="why-summary">Unlike delegates appointed by elected officials, ADEM delegates are elected directly by their communities. Fourteen of those delegates will represent {slate.district ? districtLabel : "each Assembly District"} for the next two years.</p>
+  </div>
+ </section>
+ <section class="section wrap"><div class="section-head"><div><p class="eyebrow">WHO WE ARE</p><h2>What brings us together</h2></div><a href="/about/" class="text-link">Learn about the slate →</a></div><Priorities/><p class="muted fine">Draft priorities, subject to slate approval.</p></section>
+ <section class="tint section"><div class="wrap split"><div><p class="eyebrow">THE 2027 ADEM ELECTION</p><h2>What is an ADEM?</h2><p class="lead-sm">Every two years, registered Democrats elect delegates from each California Assembly District. Fourteen delegates from {slate.district ? districtShort : "each Assembly District"} will help shape the state party’s leadership, platform and endorsements.</p><a class="text-link" href="/faq/">Read the frequently asked questions →</a></div><div class="key-card"><p class="eyebrow">AT A GLANCE</p><div class="stat"><strong>14</strong><span>delegates elected in each district</span></div><div class="stat"><strong>2</strong><span>ways to vote: online or in person</span></div><div class="stat"><strong>Feb 21</strong><span>electronic voting closes at 6 PM PT</span></div></div></div></section>
+</Base>
+<style>
+ .why-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:24px 0 28px}
+ .why-grid .key-card{padding:24px 22px}
+ .why-grid h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.025em;margin-bottom:.8rem}
+ .why-grid p{color:var(--muted);margin:0}
+ .why-summary{margin:0;max-width:82ch}
+ @media(max-width:1024px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:560px){.why-grid{grid-template-columns:1fr;gap:12px}.why-grid .key-card{padding:20px}}
+</style>

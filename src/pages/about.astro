@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Priorities from '../components/Priorities.astro';
+import { slate, districtLabel, districtShort } from '../data/content';
+---
+<Base title={"Who we are | " + slate.name}>
+ <section class="page-intro"><div class="wrap"><p class="eyebrow">{slate.name.toUpperCase()}</p><h1>Who we are</h1><p class="lead">{slate.aboutDescription}</p></div></section>
+ <section class="section wrap"><h2>Our shared priorities</h2><p class="muted">Proposed principles for the slate. Final language to be approved before launch.</p><Priorities/></section>
+ <section class="tint section"><div class="wrap split"><div><h2>What delegates do</h2><p>ADEM delegates serve on the California Democratic State Central Committee. Their responsibilities include voting on party endorsements, the platform and party leadership, and participating in party organizing.</p></div><div class="key-card"><h3>{districtShort}</h3><p>{slate.districtDescription || ("Find out whether you live in " + (slate.district ? districtLabel : "the Assembly District") + " using the official district lookup.")}</p><a class="text-link" href="https://findyourrep.legislature.ca.gov/" target="_blank" rel="noopener noreferrer">Find your Assembly District ↗</a></div></div></section>
+</Base>

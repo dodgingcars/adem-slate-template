@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import {links,slate} from '../data/content';
+const faqs = [
+ ['What is ADEM?', 'Assembly District Election Meetings are the elections that select representatives to the California Democratic Party’s State Central Committee. Each of the 80 Assembly Districts elects 14 delegates.'],
+ ['Who can vote?', 'Registered Democrats can vote in their own Assembly District’s ADEM election after completing CADEM’s participant registration and verification process.'],
+ ['How many candidates can I select?', 'Up to 14. You do not have to balance your selections by gender category. The seven highest vote-getters in each category are elected.'],
+ ['How do I register for electronic voting?', 'Complete the official online ADEM registration form between noon Pacific on January 6 and noon Pacific on January 25, 2027. Save your confirmation and PIN.'],
+ ['What if I miss the online registration deadline?', 'You can still register to vote in person at an official ADEM location on February 20 or 21. In-person registration closes on February 21 at 6 PM Pacific.'],
+ ['Where will my credentials be sent?', 'Qualifying participants who voted in the 2025 ADEM and whose voter record and application email have not changed receive credentials by email. Other verified online registrants receive them by postal mail. Distribution starts February 1.'],
+ ['Can I vote online and in person?', 'No. Submit only one ballot. If duplicate ballots are submitted under a single PIN, both are invalidated.'],
+ ['When are results announced?', 'Results are scheduled to be posted March 8, 2027. Check the official CADEM ADEM website for updates.'],
+ ['What if I have trouble registering or verifying?', 'Check your voter registration, then contact the ADEM team at adem@cadem.org or (916) 442-5707. Provisional in-person participants who need to verify their voter registration have until February 24 at noon Pacific.'],
+ ['Is this an official party website?', 'No. This is a draft website for an independent ADEM slate. Official election instructions and deadlines are provided by CADEM.'],
+];
+---
+<Base title={"Frequently asked questions | " + slate.name}>
+ <section class="page-intro"><div class="wrap"><p class="eyebrow">2027 ADEM</p><h1>Frequently asked questions</h1><p class="lead">Answers to common questions about the delegate election.</p></div></section>
+ <section class="section wrap narrow"><div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div><div class="notice"><strong>Official questions?</strong> Contact <a href="mailto:adem@cadem.org">adem@cadem.org</a> or visit <a href={links.official} target="_blank" rel="noopener noreferrer">CADEM’s ADEM site</a>.</div></section>
+</Base>
